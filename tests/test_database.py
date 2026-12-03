@@ -57,3 +57,24 @@ def test_reject_leaves_booking_unchanged_and_blocks_approval(tmp_path):
     assert database.reject_request(db_file, 1) == "Request 1 rejected."
     assert database.find_booking(db_file, "K501")["class_id"] == "C11"
     assert database.approve_request(db_file, 1) == "Request 1 is already rejected."
+
+
+def test_bookings_by_status_counts_bookings(tmp_path):
+    db_file = make_db(tmp_path)
+    report = database.bookings_by_status(db_file)
+    assert report == [
+        {"status": "booked", "bookings": 4},
+        {"status": "cancelled", "bookings": 1},
+    ]
+
+
+def test_set_class_spots(tmp_path):
+    db_file = make_db(tmp_path)
+    database.set_class_spots(db_file, "C11", 8)
+    assert database.find_class(db_file, "C11")["spots_left"] == 8
+
+
+def test_set_class_spots_leaves_other_classes_alone(tmp_path):
+    db_file = make_db(tmp_path)
+    database.set_class_spots(db_file, "C11", 8)
+    assert database.find_class(db_file, "C10")["spots_left"] == 4
