@@ -1,5 +1,7 @@
 # Northline Fitness Studio Support Agent
 
+[![Demo video](https://youtu.be/-c6Erkq2Dtc)
+
 ## What it does
 
 Northline answers Northline Fitness Studio members in a chat: which classes are on a given day, whether a booking is booked or cancelled, what happened to a class move request, and requests to move a booking to a different class. A class move is only filed as a waiting request; staff approve or reject it on the Staff tab. Any message containing injury, pain, or medical goes straight to a human agent and never reaches the model, and health information is never stored.
