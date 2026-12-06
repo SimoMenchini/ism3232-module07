@@ -1,6 +1,6 @@
 # Northline Fitness Studio Support Agent
 
-[![Demo video](https://youtu.be/-c6Erkq2Dtc)]
+https://youtu.be/-c6Erkq2Dtc
 
 ## What it does
 
